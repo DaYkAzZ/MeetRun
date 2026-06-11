@@ -1,19 +1,39 @@
 @import url("https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap");
 @import "tailwindcss";
 
-:root {
-  /* Palette MeetRun */
+/* ── DARK MODE (défaut) ── */
+:root,
+[data-theme="dark"] {
   --brand-green: #c8f135;
   --brand-green-dark: #a8cc1a;
-  --dark-bg: #0f0f0f;
-  --dark-card: #1a1a1a;
-  --dark-card-2: #222222;
-  --dark-border: #2a2a2a;
-  --text-primary: #f5f5f5;
-  --text-secondary: #8a8a8a;
-  --text-muted: #555555;
-  --accent-red: #ff4444;
-  --accent-blue: #4a90d9;
+  --dark-bg: #0c0c0e;
+  --dark-card: #18181b;
+  --dark-card-2: #1f1f23;
+  --dark-border: #27272a;
+  --text-primary: #f4f4f5;
+  --text-secondary: #71717a;
+  --text-muted: #3f3f46;
+  --accent-red: #ef4444;
+  --accent-blue: #3b82f6;
+  --glass-bg: rgba(24, 24, 27, 0.85);
+  --shadow-card: 0 20px 60px rgba(0, 0, 0, 0.55);
+}
+
+/* ── LIGHT MODE ── */
+[data-theme="light"] {
+  --brand-green: #7ebc0a;
+  --brand-green-dark: #5d8e00;
+  --dark-bg: #f8f9fa;
+  --dark-card: #ffffff;
+  --dark-card-2: #f1f3f5;
+  --dark-border: #e5e7eb;
+  --text-primary: #111827;
+  --text-secondary: #4b5563;
+  --text-muted: #9ca3af;
+  --accent-red: #dc2626;
+  --accent-blue: #2563eb;
+  --glass-bg: rgba(255, 255, 255, 0.9);
+  --shadow-card: 0 4px 24px rgba(0, 0, 0, 0.1);
 }
 
 * {
@@ -32,6 +52,9 @@ body {
   color: var(--text-primary);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease;
 }
 
 /* Font display */
@@ -39,7 +62,7 @@ body {
   font-family: "Syne", sans-serif;
 }
 
-/* Scrollbar custom */
+/* Scrollbar */
 ::-webkit-scrollbar {
   width: 4px;
 }
@@ -50,8 +73,6 @@ body {
   background: var(--dark-border);
   border-radius: 2px;
 }
-
-/* Hide scrollbar (horizontal filters) */
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }
@@ -60,18 +81,17 @@ body {
   scrollbar-width: none;
 }
 
-/* Animations */
+/* ── ANIMATIONS ── */
 @keyframes slideUp {
   from {
     opacity: 0;
-    transform: translateY(20px);
+    transform: translateY(24px);
   }
   to {
     opacity: 1;
     transform: translateY(0);
   }
 }
-
 @keyframes fadeIn {
   from {
     opacity: 0;
@@ -80,48 +100,35 @@ body {
     opacity: 1;
   }
 }
-
-@keyframes swipeLeft {
-  to {
-    transform: translateX(-150%) rotate(-20deg);
-    opacity: 0;
-  }
-}
-
-@keyframes swipeRight {
-  to {
-    transform: translateX(150%) rotate(20deg);
-    opacity: 0;
-  }
-}
-
 @keyframes pulse-green {
   0%,
   100% {
-    box-shadow: 0 0 0 0 rgba(200, 241, 53, 0.3);
+    box-shadow: 0 0 0 0 rgba(200, 241, 53, 0.35);
   }
   50% {
-    box-shadow: 0 0 0 8px rgba(200, 241, 53, 0);
+    box-shadow: 0 0 0 10px rgba(200, 241, 53, 0);
+  }
+}
+@keyframes shimmer {
+  from {
+    background-position: -200% 0;
+  }
+  to {
+    background-position: 200% 0;
   }
 }
 
 .animate-slide-up {
-  animation: slideUp 0.4s ease forwards;
+  animation: slideUp 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
 }
 .animate-fade-in {
   animation: fadeIn 0.3s ease forwards;
 }
 .animate-pulse-green {
-  animation: pulse-green 2s infinite;
+  animation: pulse-green 2.2s infinite;
 }
 
-/* Card glassmorphism */
-.card-glass {
-  background: rgba(26, 26, 26, 0.85);
-  backdrop-filter: blur(12px);
-  border: 1px solid var(--dark-border);
-  border-radius: 20px;
-}
+/* ── COMPONENTS ── */
 
 /* Bouton principal */
 .btn-primary {
@@ -141,7 +148,7 @@ body {
   transform: scale(1.02);
 }
 .btn-primary:active {
-  transform: scale(0.98);
+  transform: scale(0.97);
 }
 
 /* Badge sport */
@@ -149,13 +156,19 @@ body {
   background: var(--dark-card-2);
   border: 1px solid var(--dark-border);
   border-radius: 100px;
-  padding: 4px 12px;
+  padding: 5px 13px;
   font-size: 0.75rem;
   font-weight: 500;
   color: var(--text-secondary);
   display: inline-flex;
   align-items: center;
   gap: 4px;
+  transition: all 0.2s;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.sport-badge:active {
+  transform: scale(0.95);
 }
 
 /* Bottom nav */
@@ -166,14 +179,16 @@ body {
   transform: translateX(-50%);
   width: 100%;
   max-width: 480px;
-  background: rgba(15, 15, 15, 0.95);
-  backdrop-filter: blur(20px);
+  background: var(--glass-bg);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
   border-top: 1px solid var(--dark-border);
-  padding: 12px 32px 24px;
+  padding: 10px 32px 24px;
   display: flex;
   justify-content: space-around;
   align-items: center;
   z-index: 100;
+  transition: background 0.3s;
 }
 
 /* Container app mobile */
@@ -185,6 +200,37 @@ body {
   background: var(--dark-bg);
 }
 
+/* Cards */
+.card-glass {
+  background: var(--glass-bg);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--dark-border);
+  border-radius: 20px;
+}
+
+/* Input styles */
+input[type="text"],
+input[type="email"],
+input[type="date"],
+input[type="time"],
+input[type="number"],
+textarea,
+select {
+  background: var(--dark-card-2);
+  border: 1px solid var(--dark-border);
+  color: var(--text-primary);
+  transition: border-color 0.2s;
+}
+input:focus,
+textarea:focus {
+  border-color: var(--brand-green) !important;
+  outline: none;
+}
+input::placeholder,
+textarea::placeholder {
+  color: var(--text-muted);
+}
+
 /* Swipe card */
 .swipe-card {
   position: absolute;
@@ -194,7 +240,6 @@ body {
   cursor: grab;
   user-select: none;
   transform-origin: center bottom;
-  transition: transform 0.1s ease;
 }
 .swipe-card:active {
   cursor: grabbing;

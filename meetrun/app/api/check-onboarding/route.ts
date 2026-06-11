@@ -5,27 +5,23 @@ import { NextResponse } from "next/server";
 export async function GET() {
   try {
     const session = await auth();
-    if (!session?.user?.id) {
-      return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+
+    if (!session?.user?.email) {
+      return NextResponse.json({ onboarded: false });
     }
 
     const client = supabaseAdmin();
-    const { data, error } = await client
+
+    const { data } = await client
       .from("users")
       .select("onboarded")
-      .eq("id", session.user.id)
-      .single();
+      .eq("email", session.user.email)
+      .maybeSingle();
 
-    if (error) throw error;
+    return NextResponse.json({ onboarded: data?.onboarded ?? false });
 
-    return NextResponse.json({
-      onboarded: data?.onboarded ?? false,
-    });
   } catch (error) {
-    console.error("Check onboarding status error:", error);
-    return NextResponse.json(
-      { error: "Internal server error" },
-      { status: 500 },
-    );
+    console.error("[check-onboarding]", error);
+    return NextResponse.json({ onboarded: false });
   }
 }

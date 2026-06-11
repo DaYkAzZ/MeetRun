@@ -3,6 +3,7 @@
 WebApp de mise en relation de sportifs en zone rurale (coureurs, cyclistes, randonneurs).
 
 ## Stack
+
 - Next.js 16.2.4 (App Router)
 - React 19
 - TypeScript
@@ -11,12 +12,14 @@ WebApp de mise en relation de sportifs en zone rurale (coureurs, cyclistes, rand
 - Supabase (BDD PostgreSQL + Auth)
 
 ## Commandes
+
 - `npm install` — installer les dépendances
 - `npm run dev` — lancer le serveur de développement
 - `npm run build` — build production
 - `npm run lint` — linter
 
 ## Structure
+
 ```
 app/
   (auth)/           → pages login/register
@@ -35,9 +38,11 @@ lib/
 ```
 
 ## Variables d'environnement
+
 Voir `.env.local.example` pour la liste complète des clés à renseigner.
 
 ## Règles de développement
+
 - Toujours utiliser TypeScript strict
 - App Router uniquement (pas de pages/)
 - Composants server-side par défaut, 'use client' seulement si nécessaire
